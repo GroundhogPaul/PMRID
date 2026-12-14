@@ -31,17 +31,14 @@ class TrainParam:
 
         self.image_size = int(config_yaml['image_size'])
         self.batch_size = int(config_yaml['batch_size'])
+        self.batch_per_step = int(config_yaml['batch_per_step'])
         self.lr = float(config_yaml['lr'])
-        self.img_per_step = int(config_yaml['img_per_step'])
-        assert self.img_per_step > self.batch_size
-        assert self.img_per_step % self.batch_size == 0, f"img_per_step={self.img_per_step}, batch_size={self.batch_size}"
-        self.batch_per_step = self.img_per_step // self.batch_size
         self.num_step = int(config_yaml['num_step'])
 
-        self.cal_train_loss_per_step = int(config_yaml['cal_train_loss_per_step']) # means write train loss and train img
-        self.cal_eval_loss_per_step = int(config_yaml['cal_eval_loss_per_step']) # means dump ckpt and eval img
+        self.cal_train_loss_per_step = int(config_yaml['cal_train_loss_per_step']) # means the frequency to write train loss and train img
+        self.cal_eval_loss_per_step = int(config_yaml['cal_eval_loss_per_step']) # means the frequency to dump ckpt and eval img
         self.resume = bool(config_yaml['resume'])
-        self.resume_Mode = config_yaml['resume_mode']
+        self.resume_Mode = config_yaml['resume_mode']  # Latest, BestTrain, BestEval
         self.device = config_yaml['device']
 
         self.folderDumpLog = os.path.join(self.output_dir, "DumpLog")
@@ -223,12 +220,12 @@ def DenoiserVrf(sVrfPath, sVrfOutPath, sSettingFile, model, mode):
     WeightTotal = 100
     WeightOld = addBackPercent * out_ratio
     WeightNew = WeightTotal - addBackPercent
-    print(f"{sFilterName}: SettingFile used:{sSettingFile}")
-    print(f"    bitDepthIn={bitDepthIn}, bitDepthOut={bitDepthOut}")
-    print(f"    WhiteLvlIn={wlc_in}, WhiteLvlOut={wlc_out}")
-    print(f"    BlackLvlIn={blc_in}, BlackLvlOut={blc_out}")
-    print(f"    WeightOld={WeightOld}, WeightNew={WeightNew}")
-    print(f"    addBackPercent={addBackPercent}")
+    print(f"    AiRawDns: {sFilterName}: SettingFile used:{sSettingFile}")
+    print(f"    AiRawDns: bitDepthIn={bitDepthIn}, bitDepthOut={bitDepthOut}")
+    print(f"    AiRawDns: WhiteLvlIn={wlc_in}, WhiteLvlOut={wlc_out}")
+    print(f"    AiRawDns: BlackLvlIn={blc_in}, BlackLvlOut={blc_out}")
+    print(f"    AiRawDns: WeightOld={WeightOld}, WeightNew={WeightNew}")
+    print(f"    AiRawDns: addBackPercent={addBackPercent}")
 
     # ----- read vrf ----- #
     dgain = 1.0
