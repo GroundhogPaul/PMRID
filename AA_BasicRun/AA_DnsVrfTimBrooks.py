@@ -44,7 +44,8 @@ class DnsVrfTimBrooks:
             assert os.path.exists(self.sSettingFile), f"Setting file doesn't exist: {self.sSettingFile}"
             self.sVrfCpyName = self.sVrfOutName + "_noisy.vrf"
 
-            self.sOut_folder = os.path.join(os.path.dirname(os.path.dirname(self.model_path)), 'denoise_vrf_out')
+            sOutFolderName = config_yaml['OutFolderName']
+            self.sOut_folder = os.path.join(os.path.dirname(os.path.dirname(self.model_path)), sOutFolderName)
             os.makedirs(self.sOut_folder, exist_ok=True)
     
     def Process(self):
