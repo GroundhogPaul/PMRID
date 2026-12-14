@@ -10,3 +10,4 @@
 *.dng
 *.pth
 *.onnx
+/AA_BasicRun/A_DataSet
