@@ -21,7 +21,7 @@ import yaml
 from RawContainer.utilVrf import vrf
 
 class DnsVrfTimBrooks:
-    def __init__(self, sYamlPath):
+    def __init__(self, sYamlPath, curDenoiserVrf = DenoiserVrf):
         # ---------- read yaml config ---------- #
         self.sYamlPath = sYamlPath
         assert os.path.exists(self.sYamlPath), f"Yaml file doesn't exist: {self.sYamlPath}"
@@ -47,25 +47,36 @@ class DnsVrfTimBrooks:
             sOutFolderName = config_yaml['OutFolderName']
             self.sOut_folder = os.path.join(os.path.dirname(os.path.dirname(self.model_path)), sOutFolderName)
             os.makedirs(self.sOut_folder, exist_ok=True)
+
+            self.bLoaded = False
+        
+        self.DenoiserVrf = curDenoiserVrf
     
-    def Process(self):
+    def Process(self, sVrfCpyPath = None, sVrfOutPath = None):
         # ----- load network -----
         shutil.copy(self.sVrfPath, self.sVrfCpyName)
         from net_torch_noahtcv_SCH import NOAH_L3_L0ch16_res_x2 as Network
 
-        myState = TrainState(sModelName=self.model_name, model=Network, tpm=None)
-        myState.LoadModelFromPath(self.model_path, device=torch.device('cuda:3' if torch.cuda.is_available() else 'cpu'))
-        sVrfOutName = self.sVrfOutName + f"_{myState.sModelName}_{myState.batch_idx_total}.vrf"
+        if not self.bLoaded:
+            self.myState = TrainState(sModelName=self.model_name, model=Network, tpm=None)
+            self.myState.LoadModelFromPath(self.model_path, device=torch.device('cuda:3' if torch.cuda.is_available() else 'cpu'))
+            self.bLoaded = True
+            shutil.copy(self.sSettingFile, os.path.join(self.sOut_folder, os.path.basename(self.sSettingFile)))
+            shutil.copy(self.model_path, os.path.join(self.sOut_folder, os.path.basename(self.model_path)))
+            shutil.copy(self.sYamlPath, os.path.join(self.sOut_folder, os.path.basename(self.sYamlPath)))
+        sVrfOutName = self.sVrfOutName + f"_{self.myState.sModelName}_{self.myState.batch_idx_total}.vrf"
 
         # ----- copy input vrf ----- #
-        sVrfCpyPath =  os.path.join(self.sOut_folder, self.sVrfCpyName)
+        if sVrfCpyPath is None:
+            sVrfCpyPath =  os.path.join(self.sOut_folder, self.sVrfCpyName)
         shutil.copy(self.sVrfPath, sVrfCpyPath)
 
         # ----------denoise and save ---------- #
-        self.sVrfOutPath =  os.path.join(self.sOut_folder, sVrfOutName)
-        DenoiserVrf(self.sVrfPath, self.sVrfOutPath, 
+        if sVrfOutPath is None:
+            self.sVrfOutPath =  os.path.join(self.sOut_folder, sVrfOutName)
+        self.DenoiserVrf(self.sVrfPath, self.sVrfOutPath, 
                     sSettingFile = self.sSettingFile, 
-                    model = myState.model, 
+                    model = self.myState.model, 
                     mode = "Concat")
 
 if __name__ == '__main__':

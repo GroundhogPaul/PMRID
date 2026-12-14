@@ -1,0 +1,11 @@
+model_path: "./AA_BasicRun/A_DataSet/NOAH_L3_L0ch16_res_x2_Five5k/DumpCkpt/top_model_psnr_45.47_step_4900000.pth"
+model_name: "NOAH_L3_L0ch16_res_x2"
+
+run_HW: "cuda:3"
+
+VrfPath: "./AA_BasicRun/A_DataSet/imx682/scene135/rear_primary_sensor_0.vrf"
+SensorName: "imx682" 
+SettingFile: "./AA_BasicRun/A_DataSet/imx682/AiRawDns_imx682_058_100.setting"
+OutFolderName: "DnsVrf_imx682"
+
+VrfStdPath: "./AA_BasicRun/A_DataSet/NOAH_L3_L0ch16_res_x2_Five5k/DnsVrfOut/imx682_NOAH_L3_L0ch16_res_x2_4900000_std.vrf"

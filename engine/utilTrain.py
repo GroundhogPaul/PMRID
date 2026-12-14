@@ -244,11 +244,8 @@ def DenoiserVrf(sVrfPath, sVrfOutPath, sSettingFile, model, mode):
     out_black_level = blc_in * out_ratio  # 根据实际情况调整
     out_white_level = (wlc_in + 1) * out_ratio - 1
     pred_bayerGRBG_01 = np.fliplr(pred_bayerRGGB_01)
-    # denoised_image = save_raw_image(pred_bayerGRBG_01, sVrfOutPath.replace(".vrf", ".raw"), out_white_level, out_black_level)
-    # save_vrf_image(denoised_image, sVrfPath, sVrfOutPath, out_white_level)
     pred_bayerGRBG_addback = (pred_bayerGRBG_01 * WeightNew + noisy_bayerGRBG_01 * WeightOld) / WeightTotal
     denoised_image_addback = save_raw_image(pred_bayerGRBG_addback, sVrfOutPath.replace(".vrf", ".raw"), out_white_level, out_black_level)
-    # save_vrf_image(denoised_image, sVrfPath, sVrfOutPath, out_white_level)
     save_vrf_image(denoised_image_addback, sVrfPath, sVrfOutPath, wlc_out)
 
     return
