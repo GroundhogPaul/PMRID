@@ -1,3 +1,15 @@
+'''
+denoise a vrf using a neural network, noise is concated to input as Tim Brooks' paper
+input yaml contains:
+    model_path: path to model file
+    model_name: name of model
+    VrfPath: path to vrf file
+    SensorName: name of sensor
+    SettingFile: the noise model of sensor
+    ckpt: path to checkpoint file
+
+TODO: pack model file + train param + ckpt into a pytorch package, so everything would be self-contained
+'''
 import utilBasicRun
 
 import numpy as np
