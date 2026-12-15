@@ -10,7 +10,7 @@ from AA_DnsVrfTimBrooks import DnsVrfTimBrooks
 if __name__ == '__main__':
     sYamlPath = r"./AA_BasicRun/AD_DnsScene.yaml"
     myDns = DnsVrfTimBrooks(sYamlPath)
-    myDns = myDns.sOut_folder # substitute the output folder in myDns if necessary
+    myDns.sOut_folder = myDns.sOut_folder # substitute the output folder in myDns if necessary
 
     sOutNameComment = "" # describe the denoising method
     sSceneFolder = "D:/image_database/imx682/realworld_Unpack"
