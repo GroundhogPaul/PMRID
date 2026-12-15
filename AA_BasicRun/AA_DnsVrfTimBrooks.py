@@ -64,13 +64,13 @@ class DnsVrfTimBrooks:
         sVrfOutName = self.sVrfOutName + f"_{self.myState.sModelName}_{self.myState.batch_idx_total}.vrf"
 
         # ----- copy input vrf ----- #
-        if sVrfCpyPath is None:
-            sVrfCpyPath =  os.path.join(self.sOut_folder, self.sVrfCpyName)
+        if sVrfCpyPath is not None:
+            sVrfCpyPath = sVrfCpyPath
         shutil.copy(self.sVrfPath, sVrfCpyPath)
 
         # ----------denoise and save ---------- #
-        if sVrfOutPath is None:
-            self.sVrfOutPath =  os.path.join(self.sOut_folder, sVrfOutName)
+        if sVrfOutPath is not None:
+            self.sVrfOutPath = sVrfOutPath
         self.DenoiserVrf(self.sVrfPath, self.sVrfOutPath, 
                     sSettingFile = self.sSettingFile, 
                     model = self.myState.model, 
