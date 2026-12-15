@@ -19,8 +19,8 @@ if __name__ == '__main__':
         myDns.sVrfPath = sVrfPath # substitute the vrf path in myDns
 
         sOutFolder = myDns.sOut_folder
-        sCpyPath = os.path.join(sOutFolder, f"scene{i:03d}_{sOutNameComment}_noisy.vrf")
-        sOutPath = os.path.join(sOutFolder, f"scene{i:03d}_{sOutNameComment}_dns.vrf")
+        sCpyPath = os.path.join(sOutFolder, f"scene{i:03d}_noisy.vrf")
+        sOutPath = os.path.join(sOutFolder, f"scene{i:03d}{sOutNameComment}_dns.vrf")
 
         myDns.Process(sVrfCpyPath = sCpyPath, sVrfOutPath = sOutPath)
 
