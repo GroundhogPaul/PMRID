@@ -4,6 +4,7 @@ denoise vrf batch based on AA_DnsVrfTimBrooks.py and AA_DnsVrfTimBrooksUT.py
 import utilBasicRun
 
 import os
+import glob
 from engine.utilTrain import TrainState, DenoiserVrf
 from AA_DnsVrfTimBrooks import DnsVrfTimBrooks
 
@@ -13,14 +14,17 @@ if __name__ == '__main__':
     myDns.sOut_folder = myDns.sOut_folder # substitute the output folder in myDns if necessary
 
     sOutNameComment = "" # describe the denoising method
-    sSceneFolder = "D:/image_database/imx682/realworld_Unpack"
-    for i in range(200):
-        sVrfPath = os.path.join(sSceneFolder, f"scene{i}", "rear_primary_sensor_0.vrf")
+    sSceneFolder = "D:/image_database/imx682/realworld_MarkAGain_Unpack"
+
+    sVrfPaths = glob.glob(os.path.join(sSceneFolder, "*.vrf"))
+
+    for sVrfPath in sVrfPaths:
         myDns.sVrfPath = sVrfPath # substitute the vrf path in myDns
+        sName = os.path.basename(sVrfPath).split(".")[0]
 
         sOutFolder = myDns.sOut_folder
-        sCpyPath = os.path.join(sOutFolder, f"scene{i:03d}_noisy.vrf")
-        sOutPath = os.path.join(sOutFolder, f"scene{i:03d}{sOutNameComment}_dns.vrf")
+        sCpyPath = os.path.join(sOutFolder, f"{sName}_noisy.vrf")
+        sOutPath = os.path.join(sOutFolder, f"{sName}{sOutNameComment}_dns.vrf")
 
         myDns.Process(sVrfCpyPath = sCpyPath, sVrfOutPath = sOutPath)
 
