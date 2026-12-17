@@ -65,12 +65,17 @@ class DnsVrfTimBrooks:
 
         # ----- copy input vrf ----- #
         if sVrfCpyPath is not None:
-            sVrfCpyPath = sVrfCpyPath
-        shutil.copy(self.sVrfPath, sVrfCpyPath)
+            self.sVrfCpyPath = sVrfCpyPath
+        else:
+            self.sVrfCpyPath = os.path.join(self.sOut_folder, self.sVrfCpyName)
+        shutil.copy(self.sVrfPath, self.sVrfCpyPath)
 
         # ----------denoise and save ---------- #
         if sVrfOutPath is not None:
             self.sVrfOutPath = sVrfOutPath
+        else:
+            self.sVrfOutPath = os.path.join(self.sOut_folder, sVrfOutName)
+
         self.DenoiserVrf(self.sVrfPath, self.sVrfOutPath, 
                     sSettingFile = self.sSettingFile, 
                     model = self.myState.model, 
