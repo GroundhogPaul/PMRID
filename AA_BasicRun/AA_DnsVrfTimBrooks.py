@@ -53,12 +53,11 @@ class DnsVrfTimBrooks:
         self.DenoiserVrf = curDenoiserVrf
 
         # ---------- load network ----------
-        from net_torch_noahtcv_SCH import NOAH_L3_L0ch16_res_x2 as Network
-        self.myState = TrainState(sModelName=self.model_name, model=Network, tpm=None)
-        self.myState.LoadModelFromPath(self.model_path, device=torch.device('cuda:3' if torch.cuda.is_available() else 'cpu'))
-        shutil.copy(self.sSettingFile, os.path.join(self.sOut_folder, os.path.basename(self.sSettingFile)))
-        shutil.copy(self.model_path, os.path.join(self.sOut_folder, os.path.basename(self.model_path)))
-        shutil.copy(self.sYamlPath, os.path.join(self.sOut_folder, os.path.basename(self.sYamlPath)))
+        # from net_torch_noahtcv_SCH import NOAH_L3_L0ch16_res_x2 as Network
+        self.myState = TrainState.LoadPackage(
+            self.model_path,
+            device=torch.device('cuda:3' if torch.cuda.is_available() else 'cpu'),
+        )
     
     def Process(self, sVrfCpyPath = None, sVrfOutPath = None):
         sVrfOutName = self.sVrfOutName + f"_{self.myState.sModelName}_{self.myState.batch_idx_total}.vrf"
